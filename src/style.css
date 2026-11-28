@@ -1,41 +1,153 @@
+
+/* VINZX XITERZ - CYBER INJECTOR THEME */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap');
+
+:root {
+  font-family: 'Rajdhani', sans-serif;
+  color: #e5f7ff;
+  background: #030817;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  min-height: 100%;
+  margin: 0;
+  background: #030817 !important;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: #e5f7ff;
+  font-family: 'Rajdhani', sans-serif;
+  background:
+    radial-gradient(ellipse at 50% 0%, #073b70 0%, transparent 55%),
+    linear-gradient(145deg, #030817, #06152c 55%, #020611) !important;
+}
+
+/* Moving cyber grid */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(#00bfff12 1px, transparent 1px),
+    linear-gradient(90deg, #00bfff12 1px, transparent 1px);
+  background-size: 38px 38px;
+  animation: gridMove 14s linear infinite;
+  mask-image: linear-gradient(to bottom, black, transparent 95%);
+}
+
+@keyframes gridMove {
+  from { background-position: 0 0; }
+  to { background-position: 76px 76px; }
+}
+
+/* Moving glowing particles */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, #00eaff 1px, transparent 2px),
+    radial-gradient(circle, #168bff 1.5px, transparent 3px),
+    radial-gradient(circle, #7b61ff 1px, transparent 2px);
+  background-size: 120px 140px, 190px 180px, 230px 220px;
+  background-position: 0 0, 60px 70px, 100px 30px;
+  animation: particleMove 18s linear infinite;
+  opacity: .38;
+}
+
+@keyframes particleMove {
+  from { background-position: 0 0, 60px 70px, 100px 30px; }
+  to { background-position: 0 -280px, 60px -290px, 100px -410px; }
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+h1, h2, h3, .tag {
+  font-family: 'Orbitron', sans-serif;
+  letter-spacing: 2px;
+}
+
+button, input {
+  font-family: 'Rajdhani', sans-serif;
+}
+
+/* Login and register panel */
 .auth {
-  width: min(90%, 420px);
-  margin: 70px auto;
-  padding: 30px 22px;
-  background: linear-gradient(145deg, #101b31, #0b0c1b);
+  position: relative;
+  width: min(90%, 430px);
+  margin: 65px auto;
+  padding: 34px 24px;
+  overflow: hidden;
+  background: linear-gradient(145deg, #0b1d38ee, #050b1bee);
   border: 1px solid #00d9ff88;
-  border-radius: 18px;
-  box-shadow: 0 0 30px #007bff22;
+  border-radius: 17px;
+  box-shadow:
+    0 0 18px #008cff33,
+    0 0 55px #00d9ff16,
+    inset 0 0 25px #008cff0c;
   text-align: center;
+  backdrop-filter: blur(12px);
+}
+
+.auth::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 70%;
+  height: 2px;
+  background: #00eaff;
+  box-shadow: 0 0 18px #00eaff;
+  animation: scan 4s linear infinite;
+}
+
+@keyframes scan {
+  to { left: 130%; }
 }
 
 .auth h2 {
-  color: #00d9ff;
-  margin-bottom: 12px;
+  color: #00eaff;
+  font-size: 23px;
+  text-shadow: 0 0 14px #00bfff;
 }
 
-.auth > p {
-  color: #91a4c2;
-  font-size: 12px;
-  margin-bottom: 25px;
-}
-
-.auth form {
-  display: grid;
-  gap: 14px;
+.auth p {
+  color: #8bbbd8;
+  letter-spacing: 2px;
 }
 
 .auth input {
   width: 100%;
+  margin: 9px 0;
   padding: 14px;
-  background: #080e1c;
-  border: 1px solid #245278;
   color: white;
-  border-radius: 9px;
+  background: #030b1b;
+  border: 1px solid #12618c;
+  border-radius: 8px;
+  outline: none;
+}
+
+.auth input:focus {
+  border-color: #00eaff;
+  box-shadow: 0 0 14px #00cfff55;
 }
 
 .password {
   display: flex;
+  align-items: center;
   gap: 7px;
 }
 
@@ -44,30 +156,74 @@
 }
 
 .password button {
-  padding: 8px;
-  background: #172a48;
-  color: #00d9ff;
-  border: 1px solid #00d9ff;
+  padding: 12px 9px;
+  color: #00eaff;
+  background: #071a30;
+  border: 1px solid #087eaa;
   border-radius: 8px;
 }
 
 .auth-submit {
+  width: 100%;
   padding: 14px;
-  border: none;
-  border-radius: 9px;
-  color: white;
-  font-weight: bold;
-  background: linear-gradient(90deg, #007bff, #8a2be2);
+  margin-top: 15px;
+  color: #00101c;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 800;
+  letter-spacing: 2px;
+  background: linear-gradient(100deg, #00eaff, #278bff);
+  border: 0;
+  border-radius: 8px;
+  box-shadow: 0 0 20px #008cff55;
+  cursor: pointer;
+}
+
+.auth-submit:active {
+  transform: scale(.97);
 }
 
 .auth-switch {
   margin-top: 20px;
+  color: #00dfff;
   background: transparent;
-  border: none;
-  color: #00d9ff;
+  border: 0;
+  cursor: pointer;
 }
 
 .auth-message {
-  margin-top: 15px;
   color: #ffcc66;
 }
+
+/* Main dashboard */
+.app {
+  min-height: 100vh;
+  color: #e5f7ff;
+}
+
+.header, .menu, .hero, .content, footer {
+  position: relative;
+  z-index: 1;
+}
+
+.header {
+  background: #06152be8;
+  border-bottom: 1px solid #087eaa66;
+}
+
+.header h2 span, .hero h1 span {
+  color: #00dfff;
+  text-shadow: 0 0 14px #00bfff;
+}
+
+.category {
+  color: #e5f7ff;
+  background: linear-gradient(110deg, #0b2342, #071226);
+  border: 1px solid #087eaa88;
+  box-shadow: 0 0 12px #008cff12;
+}
+
+.category:hover {
+  border-color: #00eaff;
+  box-shadow: 0 0 18px #00bfff44;
+  }
+  
