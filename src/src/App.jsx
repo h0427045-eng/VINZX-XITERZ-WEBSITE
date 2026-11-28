@@ -1,4 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import Auth from './Auth.jsx';
+import { supabase } from './supabase.js';
 
 const categories = [
   'SET ANDRO',
@@ -12,25 +14,42 @@ const categories = [
 export default function App() {
   const [menu, setMenu] = useState(false);
   const [search, setSearch] = useState('');
+  const [session, setSession] = useState(null);
+
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data }) => {
+      setSession(data.session);
+    });
+
+    const { data } = supabase.auth.onAuthStateChange(
+      (_event, session) => setSession(session)
+    );
+
+    return () => data.subscription.unsubscribe();
+  }, []);
+
+  if (!session) {
+    return <Auth onLogin={() => {}} />;
+  }
 
   return (
     <main className="app">
       <header className="header">
         <button onClick={() => setMenu(!menu)}>☰</button>
         <h2>VINZX <span>XITERZ</span></h2>
-        <a href="https://whatsapp.com/channel/0029Vb7L25dFMqrP53GOw51C">
-          JOIN
-        </a>
+        <button onClick={() => supabase.auth.signOut()}>
+          KELUAR
+        </button>
       </header>
 
       {menu && (
         <nav className="menu">
           <a href="#home">Beranda</a>
           <a href="#categories">Kategori</a>
+          <a href="#admin">Admin Panel</a>
           <a href="https://whatsapp.com/channel/0029Vb7L25dFMqrP53GOw51C">
             Saluran Utama
           </a>
-          <a href="#admin">Admin Panel</a>
         </nav>
       )}
 
@@ -38,6 +57,7 @@ export default function App() {
         <p className="tag">WELCOME TO</p>
         <h1>VINZX <span>XITERZ</span></h1>
         <p>THE BEST DIGITAL RESOURCE WEBSITE</p>
+        <p>Halo, {session.user.user_metadata?.username || session.user.email}</p>
         <a className="join" href="https://whatsapp.com/channel/0029Vb7L25dFMqrP53GOw51C">
           JOIN WHATSAPP CHANNEL
         </a>
@@ -69,4 +89,4 @@ export default function App() {
       </footer>
     </main>
   );
-                    }
+        }
